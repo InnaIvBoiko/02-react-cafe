@@ -8,7 +8,7 @@ computed values, conditional rendering, and typed props.
 
 ## Live demo
 
-Deployed on Vercel: _add deployment URL here_
+Deployed on Vercel: [02-react-cafe-chi-two.vercel.app](https://02-react-cafe-chi-two.vercel.app/)
 
 ## Tech stack
 
