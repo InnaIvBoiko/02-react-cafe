@@ -1,81 +1,71 @@
-# React + TypeScript + Vite
+# React Cafe
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small feedback widget for a café. Visitors rate their experience as **Good**, **Neutral**, or **Bad**, and the app
+instantly shows updated vote counts, the total number of votes, and the percentage of positive feedback.
 
-Currently, two official plugins are available:
+Built with React, TypeScript, and Vite as part of a homework assignment on component architecture, lifting state up,
+computed values, conditional rendering, and typed props.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses
-  [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses
-  [SWC](https://swc.rs/)
+## Live demo
 
-## React Compiler
+Deployed on Vercel: _add deployment URL here_
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for
-more information.
+## Tech stack
 
-Note: This will impact Vite dev & build performances.
+- [Vite](https://vite.dev/) — build tool
+- [React 19](https://react.dev/) + TypeScript
+- CSS Modules for styling
+- [modern-normalize](https://github.com/sindresorhus/modern-normalize) for consistent cross-browser base styles
+- ESLint + Prettier for linting and formatting
 
-## Expanding the ESLint configuration
+## Project structure
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-    globalIgnores(['dist']),
-    {
-        files: ['**/*.{ts,tsx}'],
-        extends: [
-            // Other configs...
-
-            // Remove tseslint.configs.recommended and replace with this
-            tseslint.configs.recommendedTypeChecked,
-            // Alternatively, use this for stricter rules
-            tseslint.configs.strictTypeChecked,
-            // Optionally, add this for stylistic rules
-            tseslint.configs.stylisticTypeChecked,
-
-            // Other configs...
-        ],
-        languageOptions: {
-            parserOptions: {
-                project: ['./tsconfig.node.json', './tsconfig.app.json'],
-                tsconfigRootDir: import.meta.dirname,
-            },
-            // other options...
-        },
-    },
-]);
+```
+src/
+├── components/
+│   ├── App/           # Root component, owns the votes state
+│   ├── CafeInfo/       # Café title and description
+│   ├── VoteOptions/    # Good / Neutral / Bad / Reset buttons
+│   ├── VoteStats/      # Vote statistics (shown once there is at least one vote)
+│   └── Notification/   # "No feedback yet" message
+└── types/
+    └── votes.ts        # Shared Votes and VoteType types
 ```
 
-You can also install
-[eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and
-[eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for
-React-specific lint rules:
+Each component lives in its own folder with a `.tsx` file and a matching `.module.css` file.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x';
-import reactDom from 'eslint-plugin-react-dom';
+## How it works
 
-export default defineConfig([
-    globalIgnores(['dist']),
-    {
-        files: ['**/*.{ts,tsx}'],
-        extends: [
-            // Other configs...
-            // Enable lint rules for React
-            reactX.configs['recommended-typescript'],
-            // Enable lint rules for React DOM
-            reactDom.configs.recommended,
-        ],
-        languageOptions: {
-            parserOptions: {
-                project: ['./tsconfig.node.json', './tsconfig.app.json'],
-                tsconfigRootDir: import.meta.dirname,
-            },
-            // other options...
-        },
-    },
-]);
+- `App` holds the single source of truth: a `votes` state object (`{ good, neutral, bad }`).
+- `VoteOptions` calls `onVote` (typed with `VoteType`) when a rating button is clicked, and `onReset` when the votes are
+  cleared. The Reset button is only shown once there is at least one vote (`canReset`).
+- `totalVotes` and `positiveRate` are not stored in state — they are derived from `votes` on every render and passed
+  down to `VoteStats` as props.
+- While there are no votes yet, `App` renders `Notification` instead of `VoteStats`.
+
+## Getting started
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the dev server:
+
+```bash
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+Lint and format:
+
+```bash
+npm run lint
+npm run format
 ```
